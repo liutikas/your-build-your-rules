@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": ["androidLibrary", "androidApplication"]
+    },
+    "dependencies": {
+      "type": "object",
+      "properties": {
+        "implementation": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^.+:.+:.+$"
+          }
+        }
+      },
+      "required": [
+        "implementation"
+      ]
+    }
+  },
+  "required": [
+    "type",
+    "dependencies"
+  ]
+}

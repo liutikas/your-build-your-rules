@@ -25,3 +25,4 @@ rootProject.name = "YourBuildYourRules"
 include(":app")
 include(":lib")
 include(":strictLib")
+include(":strictApp")

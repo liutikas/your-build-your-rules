@@ -11,7 +11,6 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.plugins.JavaPlugin
 import org.gradle.api.plugins.JavaPluginExtension
-import org.gradle.api.provider.Property
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinBasePluginWrapper
@@ -64,10 +63,5 @@ class BananaPlugin: Plugin<Project> {
     private fun Project.configureKotlin() {
         val kotlin = extensions.getByType(KotlinAndroidExtension::class.java)
         kotlin.compilerOptions.jvmTarget.setAndDisallow(JvmTarget.JVM_1_8)
-    }
-
-    private fun <T : Any> Property<T>.setAndDisallow(newValue: T) {
-        set(newValue)
-        disallowChanges()
     }
 }

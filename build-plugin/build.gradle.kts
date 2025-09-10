@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.ksp)
     id("java-gradle-plugin")
 }
 
@@ -7,6 +8,8 @@ dependencies {
     implementation(gradleApi())
     implementation(libs.kotlinGradlePlugin)
     implementation(libs.androidGradlePlugin)
+    implementation(libs.moshi)
+    ksp(libs.moshiCodegen)
 }
 
 gradlePlugin {
