@@ -4,9 +4,9 @@ plugins {
 }
 
 dependencies {
-    api(gradleApi())
-    api(libs.kotlinGradlePlugin)
-    api(libs.androidGradlePlugin)
+    implementation(gradleApi())
+    implementation(libs.kotlinGradlePlugin)
+    implementation(libs.androidGradlePlugin)
 }
 
 gradlePlugin {
@@ -14,6 +14,10 @@ gradlePlugin {
         create("BananaPlugin") {
             id = "BananaPlugin"
             implementationClass = "com.example.BananaPlugin"
+        }
+        create("JsonProjectPlugin") {
+            id = "JsonProjectPlugin"
+            implementationClass = "com.example.JsonProjectPlugin"
         }
     }
 }

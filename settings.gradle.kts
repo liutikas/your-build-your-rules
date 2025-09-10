@@ -1,4 +1,6 @@
 pluginManagement {
+    includeBuild("build-plugin")
+
     repositories {
         google {
             content {
@@ -21,6 +23,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "YourBuildYourRules"
 include(":app")
-
-includeBuild("build-plugin")
 include(":lib")
+include(":strictLib")
