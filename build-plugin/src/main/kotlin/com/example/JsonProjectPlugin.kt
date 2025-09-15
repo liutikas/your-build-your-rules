@@ -14,10 +14,9 @@ class JsonProjectPlugin : Plugin<Project> {
     @OptIn(ExperimentalStdlibApi::class)
     override fun apply(project: Project) {
         val buildJsonFile = project.layout.projectDirectory.file("build.json").asFile
-        val json = buildJsonFile.readText()
         val moshi: Moshi = Moshi.Builder().build()
-        val jsonAdapter: JsonAdapter<BuildFile> = moshi.adapter<BuildFile>()
-        val build = jsonAdapter.fromJson(json)!!
+        val jsonAdapter = moshi.adapter<BuildFile>()
+        val build = jsonAdapter.fromJson(buildJsonFile.readText())!!
 
         when (build.type) {
             ProjectType.androidLibrary -> project.configureAndroidLibrary(build)
